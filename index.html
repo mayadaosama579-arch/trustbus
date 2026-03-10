@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustBus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="logo.png" class="logo-img" alt="TrustBus logo">
+                <span>TrustBus</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="my-bookings.html">My Bookings</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn">
+                    <img src="user.png" alt="user logo">
+                    login/sign up
+                </button>
+                
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Book Your Bus Tickets Online</h1>
+            <p>Safe, comfortable, and convenient bus travel across the country</p>
+            
+            <div class="search-box">
+                <div class="input-group">
+  <label>
+    <img src="location.png" alt="location logo">
+    From
+  </label>
+
+  <select id="from">
+    <option value="">Select city</option>
+    <option>Tanta</option>
+    <option>El Santa</option>
+    <option>Zefta</option>
+    <option>El Mahalla El Kubra</option>
+    <option>Kafr El Zayat</option>
+    <option>Basyoun</option>
+  </select>
+</div>
+
+<div class="input-group">
+  <label>
+    <img src="location.png" alt="location logo">
+    To
+  </label>
+
+  <select id="to">
+    <option value="">Select city</option>
+    <option>Tanta</option>
+    <option>El Santa</option>
+    <option>Zefta</option>
+    <option>El Mahalla El Kubra</option>
+    <option>Kafr El Zayat</option>
+    <option>Basyoun</option>
+  </select>
+</div>
+                <div class="input-group">
+                    <label>
+                        <img src="date.png" alt="date logo">
+                        Date</label>
+                    <input type="date" value="2024-01-15">
+                </div>
+                <div class="input-group">
+                    <label>
+                        <img src="passenger.png" alt="passengers logo"> Passengers</label>
+                    <select>
+                        <option>Count</option>
+                        <option>1</option>
+                        <option>2</option>
+                    </select>
+                </div>
+                <button class="search-btn">
+                    <i class="fas fa-search"></i> Search Buses
+                </button>
+            </div>
+        </div>
+    </section>
+<div id="results" class="all-cards"></div>
+    <section class="routes">
+        <div class="container">
+            <h2>Popular Routes</h2>
+            <p class="subtitle">Book tickets for the most traveled routes across Egypt</p>
+        </div>
+    </section>
+    <div class="all-cards">
+        <!-- card1-->
+    <div class="card">
+        <div class="route">
+            Inside Tanta
+            <img src="arrow.png" alt="arrow logo">Tanta
+        </div>
+        <br>
+
+        <div class="card-row">
+        <div class="time">
+            <img src= "clock.png" alt="clock logo" class="clock-icon">
+            10-15m
+        </div>
+            <div class="buses">25+ buses </div>
+        </div>
+        <br>
+        
+        <div class="price">
+            <div><img src="£5-10.png" alt="price logo" class="price-icon"></div>
+            <div>Starting from</div>
+        </div>
+    </div>
+        
+        <!--card2-->
+        <div class="card">
+            <div class="route">
+                El santa
+                <img src="arrow.png" alt="arrow logo">Tanta
+            </div>
+                <br>
+                <div class="card-row">
+                    <div class="time">
+                        <img src="clock.png"alt="clock logo">
+                        30-40m
+                    </div>
+                        <div class="buses"> 18+ buses</div>
+                </div>
+                <br>
+                
+                <div class="price">
+                    <div><img src="£20.png" alt="price logo" class="price-icon"></div>
+                    <div>Starting from</div>
+                </div>
+            </div>
+            <!--card3-->
+            <div class="card">
+                <div class="route">
+                    Basyoun
+                    <img src="arrow.png" alt="arrow logo">Tanta
+                </div>
+                    <br>
+                    <div class="card-row">
+                        <div class="time">
+                            <img src="clock.png" alt="clock logo">
+                            35-45m
+                        </div>
+                            <div class="buses"> 22+ buses</div>
+                    </div>
+                    <br>
+                    <div class="price">
+                        <div><img src="£23 (1).png" alt="price logo" class="price-icon"></div>
+                        <div>Starting from</div>
+                    </div>   
+            </div>
+        <!--card4-->
+
+        <div class="card">
+                <div class="route">
+                    Kafr El Zayat
+                    
+                    <img src="arrow.png" alt="arrow logo">Tanta
+                </div>
+                    <br>
+                    <div class="card-row">
+                        <div class="time">
+                            <img src="clock.png" alt="clock logo">
+                            25-35m 
+                        </div>
+                            <div class="buses"> 15+ buses</div>
+                    </div>
+                    <br>
+                    <div class="price">
+                        <div><img src="£18.png" alt="price logo" class="price-icon"></div>
+                        <div>Starting from</div>
+                    </div>
+        
+        </div>
+        <!--card5-->
+        <div class="card">
+            <div class="route">
+                Zefta
+                <img src="arrow.png" alt="arrow logo">Tanta
+            </div>
+                <br>
+                <div class="card-row">
+                    <div class="time">
+                        <img src="clock.png" alt="clock logo">
+                        40-55m
+                </div>
+                        <div class="buses"> 12+ buses</div>
+                </div>
+                <br>
+                <div class="price">
+                    <div><img src="£23 (1).png" alt="price logo" class="price-icon"></div>
+                    <div>Starting from</div>
+                </div>
+        </div>
+        <!--card6-->
+        <div class="card">
+            <div class="route">
+                El Mahalla El Kubra
+                <img src="arrow.png" alt="arrow logo">Tanta
+            </div>
+                <br>
+                <div class="card-row">
+                    <div class="time">
+                        <img src="clock.png" alt="clock logo">
+                        30-45m
+                    </div>
+                        <div class="buses"> 20+ buses</div>
+                </div>
+                <br>
+                <div class="price">
+                    <div><img src="£20.png" alt="price logo" class="price-icon"></div>
+                    <div>Starting from</div>
+                </div>
+        </div>
+</div>
+<h3>Special Offers & Discounts</h3>
+<br>
+<p>Save more on your bus bookings with our exclusive offers</p>
+<br>
+<br>
+<br>
+<section class="offers-section">
+        <div class="container">
+ 
+
+            <div class="offers-grid">
+                
+                <div class="card2">
+                    <div class="card-header bg-orange">
+                        <div class="header-top">
+                            <div class="icon-box"><i class="fas fa-percent"></i></div>
+                            <span class="discount-tag">Up to ₹200</span>
+                        </div>
+                        <h3>FIRST50</h3>
+                        <p>50% off on your first booking</p>
+                    </div>
+                    <div class="card-body">
+                        <button class="copy-btn">Copy Code</button>
+                    </div>
+                </div>
+
+                <div class="card2">
+                    <div class="card-header bg-blue">
+                        <div class="header-top">
+                            <div class="icon-box"><i class="fas fa-gift"></i></div>
+                            <span class="discount-tag">Up to £150</span>
+                        </div>
+                        <h3>WEEKEND20</h3>
+                        <p>20% off on weekend travels</p>
+                    </div>
+                    <div class="card-body">
+                        <button class="copy-btn">Copy Code</button>
+                    </div>
+                </div>
+
+                <div class="card2">
+                    <div class="card-header bg-green">
+                        <div class="header-top">
+                            <div class="icon-box"><i class="fas fa-tag"></i></div>
+                            <span class="discount-tag">Save £100</span>
+                        </div>
+                        <h3>SAVE100</h3>
+                        <p>£100 off on bookings above £800</p>
+                    </div>
+                    <div class="card-body">
+                        <button class="copy-btn">Copy Code</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    
+    <div class="footer-col">
+      <h2 class="logo">
+        <i class="fa-solid fa-bus"></i> TrustBus
+      </h2>
+      <p>
+        Your trusted partner for safe and comfortable bus travel across Egypt.
+        Book with confidence and travel with ease.
+    </p>
+
+    <div class="socials">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin-in"></i>
+    </div>
+    </div>
+
+
+    <div class="footer-col">
+    <h3>Quick Links</h3>
+    <ul>
+        <li>About Us</li>
+        <li>How It Works</li>
+        <li>Bus Operators</li>
+        <li>Terms & Conditions</li>
+        <li>Privacy Policy</li>
+    </ul>
+    </div>
+
+    
+    <div class="footer-col">
+    <h3>Support</h3>
+    <ul>
+        <li>Help Center</li>
+        <li>Cancel Booking</li>
+        <li>Refund Policy</li>
+        <li>Track Your Bus</li>
+        <li>Live Chat</li>
+    </ul>
+    </div>
+
+    
+    <div class="footer-col">
+    <h3>Contact Us</h3>
+    <p><i class="fa-solid fa-phone"></i> +20 100123456</p>
+    <p><i class="fa-solid fa-envelope"></i> support@TrustBus.com</p>
+    <p><i class="fa-solid fa-location-dot"></i> 123 El Bahr Street,<br> Tanta, Gharbia 31511</p>
+    </div>
+
+</div>
+
+<div class="footer-bottom">
+    © 2026 TrustBus. All rights reserved.
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

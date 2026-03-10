@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustBus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+       
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: #F9FAFB; 
+}
+
+
+.tab-content { 
+    display: none; 
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-content.active { 
+    display: block; 
+}
+
+.tab-btn.active { 
+    background-color: white; 
+    color: #A8012f; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+
+
+.btn-secondary {
+    flex: 1;
+    border: 1px solid #A8012f;
+    color: #A8012f;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.btn-secondary:hover { background-color: #fdf2f2; }
+
+.btn-danger {
+    flex: 1;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.btn-danger:hover { background-color: #fef2f2; }
+
+.btn-warning {
+    flex: 1;
+    background-color: #FFB300;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+.btn-warning:hover { background-color: #FFA000; }
+
+/* تأثير الظهور */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 768px) {
+    .btn-secondary, .btn-danger, .btn-warning {
+        flex: none;
+    }
+}
+    </style>
+    
+</head>
+<body>
+
+    <header class="bg-white shadow-sm border-b p-4">
+        <div class="max-w-7xl mx-auto flex items-center space-x-4">
+            <button class="flex items-center text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg transition">
+                <i class="fas fa-arrow-left mr-2"></i> Back
+            </button>
+            <h1 class="text-xl font-bold text-gray-800">My Bookings</h1>
+        </div>
+    </header>
+
+   <main class="w-full h-[369px] p-4 md:p-8">
+    <div class="flex bg-gray-200 p-1 rounded-lg max-w-md mb-8">
+        <button onclick="switchTab('upcoming')" id="btn-upcoming" class="tab-btn active flex-1 py-2 rounded-md font-medium transition-all">Upcoming Bookings</button>
+        <button onclick="switchTab('past')" id="btn-past" class="tab-btn flex-1 text-gray-600 py-2 rounded-md font-medium transition-all">Past Bookings</button>
+    </div>
+
+    <div id="upcoming" class="tab-content active space-y-6">
+        <p class="text-gray-600">2 upcoming bookings found</p>
+
+        <div class="booking-card  bg-white border rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 " >
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <div class="flex items-center space-x-3 mb-1">
+                        <h3 class="text-lg font-bold text-gray-900">Inside Tanta → Tanta</h3>
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Confirmed</span>
+                    </div>
+                    <p class="text-sm text-gray-500">PNR: BUS1704567890</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <i class="far fa-calendar text-[#A8012f]"></i>
+                        <span class="font-medium">2026-01-15</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-500 text-sm">
+                        <i class="far fa-clock text-[#A8012f]"></i>
+                        <span>15:30</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <p class="font-medium text-gray-800 ">RedBus Travels</p>
+                    <p class="text-sm text-gray-500">AC Sleeper</p>
+                    <p class="text-sm text-gray-500">Seats: 15A, 15B</p>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <i class="fas fa-users text-[#A8012f]"></i>
+                        <span class="text-sm font-medium">2 Passengers</span>
+                    </div>
+                    <p class="text-sm text-gray-500">John Doe, Jane Doe</p>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center pt-4 border-t gap-4">
+                <div class="w-full md:w-auto">
+                    <p class="text-xs text-gray-500">Total Amount</p>
+                    <p class="text-2xl font-bold text-[#A8012f]">£10</p>
+                </div>
+                <div class="flex space-x-2 w-full md:w-auto">
+                    <button class="btn-secondary">Download</button>
+                    <button class="btn-danger">Cancel</button>
+                    <button class="btn-warning">Modify</button>
+                </div>
+            </div>
+        </div>
+ <div class="booking-card   bg-white border rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <div class="flex items-center space-x-3 mb-1">
+                        <h3 class="text-lg font-bold text-gray-900">El santa → Tanta</h3>
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Confirmed</span>
+                    </div>
+                    <p class="text-sm text-gray-500">PNR: BUS1704567891</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <i class="far fa-calendar text-[#A8012f]"></i>
+                        <span class="font-medium">2026-01-20</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-500 text-sm">
+                        <i class="far fa-clock text-[#A8012f]"></i>
+                        <span>35:00</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <p class="font-medium text-gray-800">Blue Line Express</p>
+                    <p class="text-sm text-gray-500">AC Seater</p>
+                    <p class="text-sm text-gray-500">Seats: 12C</p>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <i class="fas fa-users text-[#A8012f]"></i>
+                        <span class="text-sm font-medium">1 Passengers</span>
+                    </div>
+                    <p class="text-sm text-gray-500">John Doe, Jane Doe</p>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center pt-4 border-t gap-4">
+                <div class="w-full md:w-auto">
+                    <p class="text-xs text-gray-500">Total Amount</p>
+                    <p class="text-2xl font-bold text-[#A8012f]">£20</p>
+                </div>
+                <div class="flex space-x-2 w-full md:w-auto">
+                    <button class="btn-secondary">Download</button>
+                    <button class="btn-danger">Cancel</button>
+                    <button class="btn-warning">Modify</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-card bg-white border rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+            </div>
+    </div>
+
+    <div id="past" class="tab-content space-y-6">
+        <p class="text-gray-600">1 past booking found</p>
+        <div class="bg-white border rounded-xl shadow-sm p-6 opacity-80">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-lg font-bold text-gray-900">El santa → Tanta</h3>
+                <span class="bg-gray-100 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded">Completed</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-4 font-medium">Travelled on: 2024-01-05</p>
+            <button class="bg-[#1565C0] text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">Rebook</button>
+        </div>
+    </div>
+</main>
+
+   <script>
+    function switchTab(tabId) {
+    // 1. إخفاء جميع محتويات التبويبات
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => {
+        content.classList.remove('active');
+    });
+
+    // 2. إعادة تعيين شكل جميع الأزرار
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-gray-600');
+    });
+
+    // 3. إظهار المحتوى المختار
+    const targetContent = document.getElementById(tabId);
+    if (targetContent) {
+        targetContent.classList.add('active');
+    }
+
+    // 4. تمييز الزر النشط
+    const activeBtn = document.getElementById('btn-' + tabId);
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.classList.remove('text-gray-600');
+    }
+}
+   </script>
+</body>
+</html>
